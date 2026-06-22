@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: douyin-postgres
+    environment:
+      POSTGRES_DB: douyin_config
+      POSTGRES_USER: douyin_user
+      # 显式使用引号包裹，防止特殊字符（如 !）被 shell 误解析
+      POSTGRES_PASSWORD: "ChangeMe_Strong_123!"
+    ports:
+      - "5432:5432"
+    volumes:
+      - /home/ubuntu/appdata/douyin-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - douyin-network
+    healthcheck:
+      # pg_isready 是检查 Postgres 是否真正启动的最佳实践
+      test: ["CMD-SHELL", "pg_isready -U douyin_user -d douyin_config"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: douyin-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - /home/ubuntu/appdata/douyin-config-backend:/app/data
+    environment:
+      # 确保这里的主机名是 postgres（对应上方 service 名字）
+      DATABASE_URL: "postgresql+psycopg2://douyin_user:ChangeMe_Strong_123!@postgres:5432/douyin_config"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - douyin-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_LICENSE_PORTAL: "false"
+    container_name: douyin-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      # 前端依赖后端，但前端通常不强制要求后端 healthcheck，除非有特殊需求
+      - backend
+    restart: unless-stopped
+    networks:
+      - douyin-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend-license:
+    build:
+      context: ./frontend
+      args:
+        VITE_LICENSE_PORTAL: "true"
+    container_name: douyin-frontend-license
+    ports:
+      - "3333:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - douyin-network
+networks:
+  douyin-network:
+    driver: bridge

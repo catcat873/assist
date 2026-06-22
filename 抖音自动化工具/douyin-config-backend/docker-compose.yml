@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    container_name: douyin-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/config.db
+    restart: unless-stopped
+    networks:
+      - douyin-network
+
+  frontend:
+    build: ./frontend
+    container_name: douyin-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - douyin-network
+
+networks:
+  douyin-network:
+    driver: bridge

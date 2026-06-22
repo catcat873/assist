@@ -26,12 +26,19 @@ android {
             keyAlias 'key0'
             keyPassword '123456'
         }
+        release {
+            storeFile file('assists_simple_key.jks')
+            storePassword '123456'
+            keyAlias 'key0'
+            keyPassword '123456'
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -41,6 +48,9 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
     }
     buildFeatures {
         dataBinding true
@@ -52,15 +62,15 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-//     implementation project(':assists')
-//     implementation project(':assists-mp')
-//     implementation project(':assists-opcv')
-//     implementation project(':assists-web')
-//     implementation project(':assists-ime')
-   implementation "com.github.ven-coder.assists:assists-base:v3.2.219"
-   implementation "com.github.ven-coder.assists:assists-opcv:v3.2.219"
-   implementation "com.github.ven-coder.assists:assists-mp:v3.2.219"
-   implementation "com.github.ven-coder.assists:assists-web:v3.2.219"
+    implementation project(':assists')
+    implementation project(':assists-mp')
+    implementation project(':assists-opcv')
+    implementation project(':assists-web')
+    implementation project(':assists-ime')
+//   implementation "com.github.ven-coder.assists:assists-base:v3.2.219"
+//   implementation "com.github.ven-coder.assists:assists-opcv:v3.2.219"
+//   implementation "com.github.ven-coder.assists:assists-mp:v3.2.219"
+//   implementation "com.github.ven-coder.assists:assists-web:v3.2.219"
     implementation "androidx.room:room-runtime:${rootProject.ext.roomVersion}"
     implementation "androidx.room:room-ktx:${rootProject.ext.roomVersion}"
     implementation "com.github.mrmike:ok2curl:${rootProject.ext.ok2curlVersion}"
@@ -74,4 +84,7 @@ dependencies {
     implementation "com.github.bumptech.glide:glide:${rootProject.ext.glideVersion}"
     annotationProcessor "com.github.bumptech.glide:compiler:${rootProject.ext.glideVersion}"
     implementation "com.google.android.flexbox:flexbox:${rootProject.ext.flexboxVersion}"
+    implementation 'com.umeng.umsdk:common:9.9.1'
+    implementation 'com.umeng.umsdk:asms:1.8.7.2'
+    implementation 'com.umeng.umsdk:uyumao:1.1.4'
 }

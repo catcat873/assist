@@ -34,4 +34,11 @@ object LogWrapper {
         CoroutineWrapper.launch { logAppendValue.emit(Pair("", "")) }
     }
 
+    /**
+     * 获取当前日志内容
+     */
+    fun getLogText(): String {
+        return logCache.toString()
+    }
+
 }

@@ -30,7 +30,7 @@ object FileDownloadUtil {
     /**
      * 下载结果
      */
-    sealed class DownloadResult {
+    open class DownloadResult {
         data class Success(val file: File) : DownloadResult()
         data class Error(val exception: Exception) : DownloadResult()
         data class Progress(val current: Long, val total: Long, val percent: Int) : DownloadResult()

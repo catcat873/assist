@@ -1,0 +1,1027 @@
+﻿[2026-04-15 16:42:44] session=019d904c-3456-72a2-8719-f88b4f390717
+这是G:\xwechat_files\wxid_w98b3ynvv37f12_36fa\msg\attach\093845cedb2e2c8707079c0b59446c9c\2026-04\Rec\c78f181980db9a69\F这个文件有3个html文件。对应的是付费激活  设备绑定   到期失效
+功能范围
+1. 激活码生成（ymdxxxxxxxxxxxxxx：ymd加12位乱码，避开时间容易被推测到）
+我们MVP阶段可以只做月卡（不以自然月，激活日期+30天，使用服务器时间，不允许客户端控制时间 ）实现这个激活码的计时
+2.用户激活
+ 一码只能绑定一个设备
+ 不允许换设备（MVP阶段不开放） 
+App卸载 / 重新安装，仍需输入激活码再校验设备
+无网络禁止登录
+验收标准
+1.
+ 激活流程可用，未填激活码/激活码错误/激活码过期 激活码无效，请检查并重试。
+ 一码一机绑定， 设备不匹配  激活码已绑定其他设备
+无网络  请检查网络状况
+第二阶段：商业版
+目标
+可运营、可扩展的授权系统
+功能范围
+多套餐体系
+支持：
+ 月卡（已有） 
+ 年卡（新增） 
+一键失效激活码（满足用户退款需求，MVP阶段可以不做）
+激活码鉴权系统
+以及目前的主页按钮前端分布
+
+[2026-04-15 16:48:23] session=019d904c-3456-72a2-8719-f88b4f390717
+有个问题就是1. Image1.html：付费激活页（输入激活码）
+  2. Image 2.html：已激活/设备绑定成功页（显示剩余天数）
+  3. Image 3.html：主页按钮分布（基础/进阶/高级/Web支持/抖音自动化）这3个是对应使用改软件登入进去的步骤先激活再开启服务在带主页按钮分布。你仔细看我这个项目前两步是没有的，第三步已经有了你对应html文件细化一下细节就可以了
+
+[2026-04-15 17:03:36] session=019d904c-3456-72a2-8719-f88b4f390717
+42.194.205.164这是我的云服务公网，root@VM-0-9-ubuntu:~# docker ps 
+CONTAINER ID   IMAGE                            COMMAND                  CREATED        STATUS                            PORTS                                           NAMES
+01ac9add8e66   douyin-config-backend-backend    "uvicorn main:app --"   22 hours ago   Up 22 hours                       0.0.0.0:8000->8000/tcp, :::8000->8000/tcp       douyin-backend
+e97b54e8544a   douyin-config-backend-frontend   "/docker-entrypoint."   45 hours ago   Up 23 hours                       0.0.0.0:3000->80/tcp, :::3000->80/tcp           douyin-frontend这是之前你让我部署到的抖音自动化的前后端。这个可以给你做鉴权系统时是根据我项目的具体情况来做的
+
+[2026-04-15 17:09:55] session=019d904c-3456-72a2-8719-f88b4f390717
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend#这是之前的文件名称可以让你上传的时候有更明白文件的位置
+
+[2026-04-15 17:10:46] session=019d904c-3456-72a2-8719-f88b4f390717
+可以的
+
+[2026-04-15 17:12:15] session=019d904c-3456-72a2-8719-f88b4f390717
+cd D:\assists
+
+  scp .\douyin-config-backend\backend\api\license.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/backend/api/
+  scp .\douyin-config-backend\backend\models\license.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/backend/
+  models/
+  scp .\douyin-config-backend\backend\models\__init__.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/backend/
+  models/
+  scp .\douyin-config-backend\backend\schemas\license.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/backend/
+  schemas/
+  scp .\douyin-config-backend\backend\schemas\__init__.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/
+  backend/schemas/
+  scp .\douyin-config-backend\backend\main.py root@42.194.205.164:/home/ubuntu/douyin-config-backend/backend/不能一条命令吗
+
+[2026-04-15 17:13:34] session=019d904c-3456-72a2-8719-f88b4f390717
+可以的打包上传解压
+
+[2026-04-15 17:15:23] session=019d904c-3456-72a2-8719-f88b4f390717
+D:\assists>Remove-Item -Recurse -Force .\deploy-license -ErrorAction SilentlyContinue
+'Remove-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  New-Item -ItemType Directory -Path .\deploy-license\backend\api,.\deploy-license\backend\models,.\deploy-
+'New-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  license\backend\schemas | Out-Null
+系统找不到指定的路径。
+
+D:\assists>  Copy-Item .\douyin-config-backend\backend\api\license.py .\deploy-license\backend\api\
+'Copy-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  Copy-Item .\douyin-config-backend\backend\models\license.py,.\douyin-config-backend\backend\models\__init__.py .
+'Copy-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  \deploy-license\backend\models\
+'\deploy-license\backend\models\' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  Copy-Item .\douyin-config-backend\backend\schemas\license.py,.\douyin-config-backend\backend\schemas\__init__.py .
+'Copy-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  \deploy-license\backend\schemas\
+'\deploy-license\backend\schemas\' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  Copy-Item .\douyin-config-backend\backend\main.py .\deploy-license\backend\
+'Copy-Item' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+
+D:\assists>  tar -czf .\license_patch.tar.gz -C .\deploy-license .什么问题
+
+[2026-04-15 17:16:17] session=019d904c-3456-72a2-8719-f88b4f390717
+PS D:\assists>  Remove-Item -Recurse -Force .\deploy-license -ErrorAction SilentlyContinue
+PS D:\assists>   New-Item -ItemType Directory -Path .\deploy-license\backend\api,.\deploy-license\backend\models,.\deploy-
+
+
+    Directory: D:\assists\deploy-license\backend
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         2026/4/15     17:14                api
+d-----         2026/4/15     17:14                models
+
+
+    Directory: D:\assists
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         2026/4/15     17:14                deploy-
+
+
+PS D:\assists>   license\backend\schemas | Out-Null
+license\backend\schemas : The module 'license' could not be loaded. For more information, run 'Import-Module license'.
+At line:1 char:3
++   license\backend\schemas | Out-Null
++   ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (license\backend\schemas:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoLoadModule
+
+PS D:\assists>   Copy-Item .\douyin-config-backend\backend\api\license.py .\deploy-license\backend\api\
+PS D:\assists>   Copy-Item .\douyin-config-backend\backend\models\license.py,.\douyin-config-backend\backend\models\__init__.py .
+PS D:\assists>   \deploy-license\backend\models\
+\deploy-license\backend\models\ : The term '\deploy-license\backend\models\' is not recognized as the name of a cmdlet,
+ function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the
+ path is correct and try again.
+At line:1 char:3
++   \deploy-license\backend\models\
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\deploy-license\backend\models\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\assists>   Copy-Item .\douyin-config-backend\backend\schemas\license.py,.\douyin-config-backend\backend\schemas\__init__.py .
+PS D:\assists>   \deploy-license\backend\schemas\
+\deploy-license\backend\schemas\ : The term '\deploy-license\backend\schemas\' is not recognized as the name of a cmdle
+t, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that t
+he path is correct and try again.
+At line:1 char:3
++   \deploy-license\backend\schemas\
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\deploy-license\backend\schemas\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\assists>   Copy-Item .\douyin-config-backend\backend\main.py .\deploy-license\backend\
+PS D:\assists>   tar -czf .\license_patch.tar.gz -C .\deploy-license .这是什么原因呢
+
+[2026-04-15 17:18:38] session=019d904c-3456-72a2-8719-f88b4f390717
+只能用ubuntu这个用户
+
+[2026-04-15 17:22:40] session=019d904c-3456-72a2-8719-f88b4f390717
+怎么验证已经搞好了root@VM-0-9-ubuntu:~# cd /home/ubuntu/douyin-config-backend
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# tar -xzf license_patch.tar.gz
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# sudo docker compose up -d --build backend
+[+] Building 2.7s (11/11) FINISHED                                                                                                                                                                                                                 docker:default
+ => [backend internal] load build definition from Dockerfile                                                                                                                                                                                                 0.1s
+ => => transferring dockerfile: 387B                                                                                                                                                                                                                         0.0s
+ => [backend internal] load metadata for docker.io/library/python:3.11-slim                                                                                                                                                                                  0.9s
+ => [backend internal] load .dockerignore                                                                                                                                                                                                                    0.0s
+ => => transferring context: 2B                                                                                                                                                                                                                              0.0s
+ => [backend 1/6] FROM docker.io/library/python:3.11-slim@sha256:233de06753d30d120b1a3ce359d8d3be8bda78524cd8f520c99883bfe33964cf                                                                                                                            0.0s
+ => [backend internal] load build context                                                                                                                                                                                                                    0.1s
+ => => transferring context: 12.81kB                                                                                                                                                                                                                         0.0s
+ => CACHED [backend 2/6] WORKDIR /app                                                                                                                                                                                                                        0.0s
+ => CACHED [backend 3/6] COPY requirements.txt .                                                                                                                                                                                                             0.0s
+ => CACHED [backend 4/6] RUN pip install --no-cache-dir -r requirements.txt                                                                                                                                                                                  0.0s
+ => [backend 5/6] COPY . .                                                                                                                                                                                                                                   0.2s
+ => [backend 6/6] RUN mkdir -p /app/data                                                                                                                                                                                                                     0.5s
+ => [backend] exporting to image                                                                                                                                                                                                                             0.3s
+ => => exporting layers                                                                                                                                                                                                                                      0.2s
+ => => writing image sha256:e4c5f0bdd9105b0813ef5af7a7f37c65c8a4ccbe64278d8889d4a09ebbff6611                                                                                                                                                                 0.0s
+ => => naming to docker.io/library/douyin-config-backend-backend                                                                                                                                                                                             0.0s
+[+] Running 1/1
+  Container douyin-backend  Started                                                                                                                                                                                                                         9.0s 
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend#  sudo docker logs -f douyin-backend
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+ 数据库初始化完成
+INFO:     172.18.0.3:57700 - "GET /api/keywords/search HTTP/1.1" 200 OK
+
+[2026-04-15 17:25:21] session=019d904c-3456-72a2-8719-f88b4f390717
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# curl -s -X POST http://127.0.0.1:8000/api/license/activate \
+    -H "Content-Type: application/json" \
+    -d '{"code":"ymd1234567890AB","device_id":"test-device-001"}'
+{"code":400,"message":"激活码无效，请检查并重试。","data":null}root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend#  sudo docker exec -it douyin-backend sh -c "python - <<'PY'
+  import sqlite3
+  conn=sqlite3.connect('/app/data/config.db')
+  rows=conn.execute(\"select name from sqlite_master where type='table' and name='license_codes'\").fetchall()
+  print(rows)
+  PY"
+  File "<stdin>", line 1
+    import sqlite3
+IndentationError: unexpected indent
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# 这样是已经有了吗
+
+[2026-04-15 17:30:00] session=019d904c-3456-72a2-8719-f88b4f390717
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# sudo docker exec -i douyin-backend python3 - <<'EOF'
+import sqlite3
+try:
+    conn = sqlite3.connect('/app/data/config.db')
+    cursor = conn.cursor()
+    # 这里的 SQL 使用双引号，外部 EOF 使用单引号
+    cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='license_codes';")
+    print(cursor.fetchall())
+except Exception as e:
+    print(f"Error: {e}")
+finally:
+    if 'conn' in locals(): conn.close()
+EOF
+[('license_codes',)]
+root@VM-0-9-ubuntu:/home/ubuntu/douyin-config-backend# 先看来是已经做好了那么我该怎样去生成一个激活码呢
+
+[2026-04-15 17:45:17] session=019d904c-3456-72a2-8719-f88b4f390717
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f4f4",
+                        "on-background": "#181c1d",
+                        "on-surface-variant": "#3d4946",
+                        "on-surface": "#181c1d",
+                        "surface-container": "#ebefef",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#bcc9c5",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a77",
+                        "surface-dim": "#d7dbdb",
+                        "on-tertiary-fixed": "#390c00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#576867",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2c3132",
+                        "on-primary-container": "#f4fffb",
+                        "surface-variant": "#dfe3e3",
+                        "secondary": "#516161",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "inverse-on-surface": "#edf1f1",
+                        "background": "#f6fafa",
+                        "primary-container": "#008376",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e5e9e9",
+                        "secondary-fixed": "#d4e6e5",
+                        "primary-fixed": "#8df5e4",
+                        "surface": "#f6fafa",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#763219",
+                        "surface-bright": "#f6fafa",
+                        "on-primary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "inverse-primary": "#70d8c8",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "primary": "#00685d",
+                        "tertiary-container": "#b05e41",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#91462c",
+                        "on-primary-fixed": "#00201c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006b5f",
+                        "secondary-container": "#d4e6e5",
+                        "primary-fixed-dim": "#70d8c8",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "surface-container-highest": "#dfe3e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-surface to-surface-container">
+<!-- Brand Header Section -->
+<header class="flex flex-col items-center mb-10 text-center">
+<div class="w-20 h-20 bg-surface-container-lowest rounded-3xl flex items-center justify-center shadow-[0px_20px_40px_rgba(0,104,93,0.06)] mb-6">
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="bolt">bolt</span>
+</div>
+<h1 class="text-3xl font-black text-on-background tracking-tight">抖音自动化助手</h1>
+</header>
+<!-- Activation Card -->
+<main class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 shadow-[0px_20px_40px_rgba(0,104,93,0.06)]">
+<div class="mb-8">
+<h2 class="text-xl font-bold text-on-surface">激活产品</h2>
+</div>
+<!-- Error Banner -->
+<div class="mb-8 flex items-center gap-3 bg-error-container border-l-4 border-error p-4 rounded-lg">
+<span class="material-symbols-outlined text-error text-xl" data-icon="error">error</span>
+<span class="text-on-error-container text-sm font-medium">激活码无效，请检查并重试。</span>
+</div>
+<!-- Activation Form -->
+<form class="space-y-8" onsubmit="return false;">
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">激活码</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-5 pr-12 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all duration-300 outline-none" placeholder="PRO-XXXX-XXXX-XXXX" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98] transition-all duration-200" type="submit">
+<span>立即激活</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Info -->
+<div class="mt-10 text-center">
+<p class="text-sm text-outline">
+                激活即代表您同意我们的 
+                <a class="text-primary font-medium hover:underline" href="#">服务条款</a>
+</p>
+</div>
+</main>
+<!-- Footer Decoration -->
+</body></html>这是软件进去第一步的页面付费激活页（输入激活码），激活失败就是代码的样子，激活成功就把激活码无效，请检查并重试这几个字改成激活成功并且背景的红色改成绿色，然后跳转到第二步
+
+[2026-04-15 17:50:58] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1] [Image #2]第一个是你生成的页面第二个是实际我需要的为什么我编译没有一点点改变呢
+
+[2026-04-15 17:52:46] session=019d904c-3456-72a2-8719-f88b4f390717
+开始改ui
+
+[2026-04-15 17:58:16] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1]这是第二步的视觉<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f4f4",
+                        "on-background": "#181c1d",
+                        "on-surface-variant": "#3d4946",
+                        "on-surface": "#181c1d",
+                        "surface-container": "#ebefef",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#bcc9c5",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a77",
+                        "surface-dim": "#d7dbdb",
+                        "on-tertiary-fixed": "#390c00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#576867",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2c3132",
+                        "on-primary-container": "#f4fffb",
+                        "surface-variant": "#dfe3e3",
+                        "secondary": "#516161",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "inverse-on-surface": "#edf1f1",
+                        "background": "#f6fafa",
+                        "primary-container": "#008376",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e5e9e9",
+                        "secondary-fixed": "#d4e6e5",
+                        "primary-fixed": "#8df5e4",
+                        "surface": "#f6fafa",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#763219",
+                        "surface-bright": "#f6fafa",
+                        "on-primary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "inverse-primary": "#70d8c8",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "primary": "#00685d",
+                        "tertiary-container": "#b05e41",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#91462c",
+                        "on-primary-fixed": "#00201c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006b5f",
+                        "secondary-container": "#d4e6e5",
+                        "primary-fixed-dim": "#70d8c8",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "surface-container-highest": "#dfe3e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-surface to-surface-container">
+<!-- Brand Header Section -->
+<header class="flex flex-col items-center mb-10 text-center">
+<div class="w-20 h-20 bg-surface-container-lowest rounded-3xl flex items-center justify-center shadow-[0px_20px_40px_rgba(0,104,93,0.06)] mb-6">
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="bolt">bolt</span>
+</div>
+<h1 class="text-3xl font-black text-on-background tracking-tight">抖音自动化助手</h1>
+</header>
+<!-- Activation Card -->
+<main class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 shadow-[0px_20px_40px_rgba(0,104,93,0.06)]">
+<div class="mb-8">
+<h2 class="text-xl font-bold text-on-surface">激活产品</h2>
+</div>
+<!-- Error Banner -->
+<div class="mb-8 flex items-center gap-3 bg-error-container border-l-4 border-error p-4 rounded-lg">
+<span class="material-symbols-outlined text-error text-xl" data-icon="error">error</span>
+<span class="text-on-error-container text-sm font-medium">激活码无效，请检查并重试。</span>
+</div>
+<!-- Activation Form -->
+<form class="space-y-8" onsubmit="return false;">
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface-variant ml-1">激活码</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-5 pr-12 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all duration-300 outline-none" placeholder="PRO-XXXX-XXXX-XXXX" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98] transition-all duration-200" type="submit">
+<span>立即激活</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Info -->
+<div class="mt-10 text-center">
+<p class="text-sm text-outline">
+                激活即代表您同意我们的 
+                <a class="text-primary font-medium hover:underline" href="#">服务条款</a>
+</p>
+</div>
+</main>
+<!-- Footer Decoration -->
+</body></html>这是html代码
+
+[2026-04-15 18:12:13] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1] 第一步立即激活还有激活产品这几个字太小了吧// UI 颜色定义
+val Primary = Color(0xFF00685D) // HTML 中的 primary
+val PrimaryContainer = Color(0xFF008376) // HTML 中的 primary-container
+val Surface = Color(0xFFF6FAFA)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val ErrorRed = Color(0xFFBA1A1A)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnSurfaceVariant = Color(0xFF3D4946)// UI 颜色定义
+val Primary = Color(0xFF00685D) // HTML 中的 primary
+val PrimaryContainer = Color(0xFF008376) // HTML 中的 primary-container
+val Surface = Color(0xFFF6FAFA)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val ErrorRed = Color(0xFFBA1A1A)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnSurfaceVariant = Color(0xFF3D4946)@Composable
+fun DouyinActivationScreen() {
+    // 模拟状态
+    var activationCode by remember { mutableStateOf("") }
+    val isError = true // 对应 HTML 中的错误横幅展示
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                // 对应 HTML 的 bg-gradient-to-br from-surface to-surface-container
+                Brush.verticalGradient(
+                    colors = listOf(Surface, Color(0xFFEBEFEF))
+                )
+            )
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        // --- Header Section (Logo & Title) ---
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .shadow(elevation = 8.dp, shape = RoundedCornerShape(24.dp), clip = false)
+                .background(SurfaceContainerLowest, RoundedCornerShape(24.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Bolt, // 对应 bolt 图标
+                contentDescription = null,
+                modifier = Modifier.size(48.dp),
+                tint = Primary
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "抖音自动化助手",
+            style = TextStyle(
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = (-0.5).sp
+            ),
+            color = Color(0xFF181C1D)
+        )
+
+        Spacer(modifier = Modifier.height(40.dp))
+
+        // --- Activation Card (Main Content) ---
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(elevation = 20.dp, spotColor = Primary.copy(alpha = 0.1f)),
+            shape = RoundedCornerShape(32.dp),
+            colors = CardDefaults.cardColors(containerColor = SurfaceContainerLowest)
+        ) {
+            Column(modifier = Modifier.padding(24.dp)) {
+                Text(
+                    text = "激活产品",
+                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+                    color = Color(0xFF181C1D)
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Error Banner
+                if (isError) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(ErrorContainer, RoundedCornerShape(8.dp))
+                            .border(width = 1.dp, color = ErrorRed, shape = RoundedCornerShape(8.dp)) // 模拟左侧边框
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Rounded.Error, contentDescription = null, tint = ErrorRed, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = "激活码无效，请检查并重试。",
+                            color = Color(0xFF93000A),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                }
+
+                // Input Field
+                Text(
+                    text = "激活码",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = OnSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                OutlinedTextField(
+                    value = activationCode,
+                    onValueChange = { activationCode = it },
+                    placeholder = { Text("PRO-XXXX-XXXX-XXXX", color = Color.Gray) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFF0F4F4), RoundedCornerShape(12.dp)),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = Primary.copy(alpha = 0.2f),
+                        unfocusedBorderColor = Color.Transparent
+                    ),
+                    trailingIcon = {
+                        Icon(Icons.Rounded.VpnKey, contentDescription = null, tint = Primary)
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Submit Button
+                Button(
+                    onClick = { /* 执行激活 */ },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .shadow(8.dp, RoundedCornerShape(12.dp)),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                    contentPadding = PaddingValues()
+                ) {
+                    // 模拟 bg-gradient-to-br from-primary to-primary-container
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Brush.linearGradient(listOf(Primary, PrimaryContainer))),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("立即激活", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(Icons.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Footer
+        Text(
+            text = buildAnnotatedString {
+                append("激活即代表您同意我们的 ")
+                withStyle(SpanStyle(color = Primary, fontWeight = FontWeight.Medium)) {
+                    append("服务条款")
+                }
+            },
+            fontSize = 14.sp,
+            color = Color.Gray
+        )
+    }
+}你看看这些代码对你修改第一步的视觉有没有帮助
+
+[2026-04-15 18:17:31] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1] 第一步立即激活还有激活产品这几个字太小了吧// UI 颜色定义
+val Primary = Color(0xFF00685D) // HTML 中的 primary
+val PrimaryContainer = Color(0xFF008376) // HTML 中的 primary-container
+val Surface = Color(0xFFF6FAFA)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val ErrorRed = Color(0xFFBA1A1A)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnSurfaceVariant = Color(0xFF3D4946)// UI 颜色定义
+val Primary = Color(0xFF00685D) // HTML 中的 primary
+val PrimaryContainer = Color(0xFF008376) // HTML 中的 primary-container
+val Surface = Color(0xFFF6FAFA)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val ErrorRed = Color(0xFFBA1A1A)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnSurfaceVariant = Color(0xFF3D4946)@Composable
+fun DouyinActivationScreen() {
+    // 模拟状态
+    var activationCode by remember { mutableStateOf("") }
+    val isError = true // 对应 HTML 中的错误横幅展示
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                // 对应 HTML 的 bg-gradient-to-br from-surface to-surface-container
+                Brush.verticalGradient(
+                    colors = listOf(Surface, Color(0xFFEBEFEF))
+                )
+            )
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        // --- Header Section (Logo & Title) ---
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .shadow(elevation = 8.dp, shape = RoundedCornerShape(24.dp), clip = false)
+                .background(SurfaceContainerLowest, RoundedCornerShape(24.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Bolt, // 对应 bolt 图标
+                contentDescription = null,
+                modifier = Modifier.size(48.dp),
+                tint = Primary
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "抖音自动化助手",
+            style = TextStyle(
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = (-0.5).sp
+            ),
+            color = Color(0xFF181C1D)
+        )
+
+        Spacer(modifier = Modifier.height(40.dp))
+
+        // --- Activation Card (Main Content) ---
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(elevation = 20.dp, spotColor = Primary.copy(alpha = 0.1f)),
+            shape = RoundedCornerShape(32.dp),
+            colors = CardDefaults.cardColors(containerColor = SurfaceContainerLowest)
+        ) {
+            Column(modifier = Modifier.padding(24.dp)) {
+                Text(
+                    text = "激活产品",
+                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+                    color = Color(0xFF181C1D)
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Error Banner
+                if (isError) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(ErrorContainer, RoundedCornerShape(8.dp))
+                            .border(width = 1.dp, color = ErrorRed, shape = RoundedCornerShape(8.dp)) // 模拟左侧边框
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Rounded.Error, contentDescription = null, tint = ErrorRed, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = "激活码无效，请检查并重试。",
+                            color = Color(0xFF93000A),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                }
+
+                // Input Field
+                Text(
+                    text = "激活码",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = OnSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                OutlinedTextField(
+                    value = activationCode,
+                    onValueChange = { activationCode = it },
+                    placeholder = { Text("PRO-XXXX-XXXX-XXXX", color = Color.Gray) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFF0F4F4), RoundedCornerShape(12.dp)),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = Primary.copy(alpha = 0.2f),
+                        unfocusedBorderColor = Color.Transparent
+                    ),
+                    trailingIcon = {
+                        Icon(Icons.Rounded.VpnKey, contentDescription = null, tint = Primary)
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Submit Button
+                Button(
+                    onClick = { /* 执行激活 */ },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .shadow(8.dp, RoundedCornerShape(12.dp)),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                    contentPadding = PaddingValues()
+                ) {
+                    // 模拟 bg-gradient-to-br from-primary to-primary-container
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Brush.linearGradient(listOf(Primary, PrimaryContainer))),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("立即激活", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(Icons.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Footer
+        Text(
+            text = buildAnnotatedString {
+                append("激活即代表您同意我们的 ")
+                withStyle(SpanStyle(color = Primary, fontWeight = FontWeight.Medium)) {
+                    append("服务条款")
+                }
+            },
+            fontSize = 14.sp,
+            color = Color.Gray
+        )
+    }
+}你看看这些代码对你修改第一步的视觉有没有帮助
+
+[2026-04-15 18:18:28] session=019d904c-3456-72a2-8719-f88b4f390717
+现在到哪一步了上面的哪个改了吗，记得改一下第一步的抖音自动化这几个字上面的那个图标要跟html的视觉效果一样
+
+[2026-04-15 18:22:21] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1]字大小可以了，就是抖音自动化的图标样式是这样的
+
+[2026-04-15 18:26:44] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1]仔细看闪电中间是小的空的闪电形状
+
+[2026-04-15 18:30:00] session=019d904c-3456-72a2-8719-f88b4f390717
+还是有问题外面的闪电上下大小不一样，上面外层短了一点
+
+[2026-04-15 18:33:28] session=019d904c-3456-72a2-8719-f88b4f390717
+还是下面长上面短你把上面做大一点长一点
+
+[2026-04-15 18:38:20] session=019d904c-3456-72a2-8719-f88b4f390717
+[Image #1] 第二步就只要保留框框里的，不要两个图标，然后第二部的抖音自动化助手这几个要保证在一行
+
+[2026-04-15 18:44:17] session=019d904c-3456-72a2-8719-f88b4f390717
+第二步的抖音自动化助手这几个字可以小一点点，然后就是如果验证了一次，每一次打开还是要出现第一步的，并且验证成功的激活码保存在输入框里
+
+[2026-04-15 18:49:39] session=019d904c-3456-72a2-8719-f88b4f390717
+第三步不要有第二步的东西[Image #1] [Image #2]只要有第三步的就行，然后还有一个要求只留抖音自动化的按钮显示出来
+
+[2026-04-15 18:52:55] session=019d904c-3456-72a2-8719-f88b4f390717
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assists示例</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#003430",
+                        "primary": "#006a62",
+                        "surface": "#f5faf8",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#ff5e5a",
+                        "inverse-surface": "#2c3230",
+                        "surface-variant": "#dee4e1",
+                        "on-secondary-fixed-variant": "#264d48",
+                        "outline": "#6d7a77",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-surface-variant": "#3d4947",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "secondary": "#3e6560",
+                        "surface-tint": "#006a62",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#c0ebe4",
+                        "primary-fixed-dim": "#66d9cc",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary-container": "#446b66",
+                        "secondary-fixed-dim": "#a5cfc8",
+                        "secondary-container": "#c0ebe4",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary-fixed": "#00201d",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed-variant": "#910816",
+                        "tertiary": "#b3272a",
+                        "primary-container": "#26a69a",
+                        "surface-container-low": "#eff5f3",
+                        "surface-dim": "#d6dbd9",
+                        "inverse-primary": "#66d9cc",
+                        "on-tertiary-container": "#63000a",
+                        "surface-container-high": "#e4e9e7",
+                        "primary-fixed": "#84f5e8",
+                        "tertiary-fixed": "#ffdad7",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-fixed": "#410004",
+                        "background": "#f5faf8",
+                        "surface-container": "#eaefed",
+                        "on-background": "#171d1c",
+                        "surface-bright": "#f5faf8",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex items-center px-4 h-16 w-full fixed top-0 z-50 bg-[#26A69A] dark:bg-[#006a62]">
+<div class="flex items-center space-x-4 w-full">
+<span class="material-symbols-outlined text-white cursor-pointer hover:bg-white/10 p-2 rounded-full transition-colors duration-200" data-icon="menu">menu</span>
+<h1 class="font-['Plus_Jakarta_Sans'] font-semibold text-lg text-white tracking-tight">自动化</h1>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center px-6 pt-20 pb-24">
+<!-- Vertical Button Stack (Editorial Style) -->
+<div class="w-full max-w-xs space-y-4">
+<!-- Teal Primary Buttons -->
+<button class="w-full bg-primary-container text-on-primary text-center py-3 px-6 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95 text-lg">
+                基础
+            </button>
+<button class="w-full bg-primary-container text-on-primary text-center py-3 px-6 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95 text-lg">
+                进阶
+            </button>
+<button class="w-full bg-primary-container text-on-primary text-center py-3 px-6 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95 text-lg">
+                高级
+            </button>
+<button class="w-full bg-primary-container text-on-primary text-center py-3 px-6 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95 text-lg">
+                Web支持
+            </button>
+<!-- Red Tertiary Button (Specialized Action) -->
+<button class="w-full bg-tertiary-container text-on-tertiary text-center py-3 px-6 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95 text-lg">
+                抖音自动化
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+</body></html>这是第三步按钮的html样式还是只留抖音自动化这个按钮，但是要居中要好看
+

@@ -1,4 +1,12 @@
 <resources>
     <string name="app_name">Assists示例</string>
     <string name="assists_description">这是Assists示例说明项，在字符串资源中定义assists_description可进行覆盖</string>
+    <string name="activation_hint">请输入激活码后继续</string>
+    <string name="activation_hint_expired">激活码已过期，请重新输入有效激活码</string>
+    <string name="activation_status_bound">抖音自动化助手</string>
+    <string name="activation_success">激活成功</string>
+    <string name="activation_remaining_days">有效期剩余：%1$d天</string>
+    <string name="error_code_invalid">激活码无效，请检查并重试。</string>
+    <string name="error_device_mismatch">激活码已绑定其他设备</string>
+    <string name="error_network">请检查网络状况</string>
 </resources>

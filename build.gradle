@@ -47,6 +47,7 @@ buildscript {
     repositories {
         maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
         maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url 'https://repo.umeng.com/repository/maven-public/' }
         maven { url 'https://repo1.maven.org/maven2/' }
         maven { url 'https://jitpack.io' }
         mavenCentral()
@@ -67,6 +68,7 @@ allprojects {
     repositories {
         maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
         maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url 'https://repo.umeng.com/repository/maven-public/' }
         maven { url 'https://repo1.maven.org/maven2/' }
         maven { url 'https://jitpack.io' }
         mavenCentral()

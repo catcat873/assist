@@ -1,0 +1,383 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>抖音自动化后台使用文档</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2a37;
+        --muted: #52606d;
+        --primary: #1677ff;
+        --border: #e5e7eb;
+        --dark-bg: #0f172a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .wrap { max-width: 1080px; margin: 24px auto; padding: 0 16px 40px; }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+      h1, h2, h3 { margin: 0 0 12px; }
+      h1 { font-size: 30px; }
+      h2 { font-size: 22px; margin-top: 2px; }
+      h3 { font-size: 17px; color: var(--primary); }
+      p { margin: 0 0 10px; color: var(--muted); }
+      ul { margin: 0 0 8px; padding-left: 20px; }
+      li { margin-bottom: 6px; color: var(--muted); }
+      code {
+        background: #eef4ff;
+        color: #1148a8;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 90%;
+      }
+      .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef4ff; color: #1148a8; font-size: 12px; margin-right: 8px; margin-bottom: 6px; }
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .toc a {
+        text-decoration: none;
+        color: #1148a8;
+        background: #eef4ff;
+        border: 1px solid #d8e7ff;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 13px;
+      }
+      .muted { color: var(--muted); }
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi .item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        background: #fafcff;
+      }
+      .kpi .label { font-size: 12px; color: #64748b; }
+      .kpi .val { font-size: 18px; color: #0f172a; font-weight: 700; }
+
+      .interactive-flow {
+        margin: 20px 0;
+        background: var(--dark-bg);
+        border-radius: 16px;
+        padding: 60px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .if-svg-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        max-width: 550px;
+        max-height: 450px;
+        pointer-events: none;
+      }
+      .if-circle-path {
+        fill: none;
+        stroke: rgba(59, 130, 246, 0.15);
+        stroke-width: 2;
+        stroke-dasharray: 12, 6;
+        animation: rotate-plus 80s linear infinite;
+        transform-origin: center;
+      }
+      @keyframes rotate-plus { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      .if-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 20px;
+        position: relative;
+        z-index: 2;
+        max-width: 850px;
+        margin: 0 auto;
+        height: 500px;
+      }
+      .if-node {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(4px);
+        align-self: center;
+        width: 160px;
+        margin: auto;
+      }
+      .if-node:hover {
+        border-color: #3b82f6;
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+      }
+      .if-node.active {
+        border-color: #60a5fa;
+        background: rgba(59, 130, 246, 0.15);
+        box-shadow: 0 0 25px rgba(96, 165, 250, 0.6);
+      }
+      .n-1 { grid-column: 2; grid-row: 1; }
+      .n-2 { grid-column: 3; grid-row: 1; }
+      .n-3 { grid-column: 3; grid-row: 2; }
+      .n-4 { grid-column: 2; grid-row: 3; }
+      .n-5 { grid-column: 1; grid-row: 2; }
+      .n-6 { grid-column: 1; grid-row: 1; }
+      .if-step { font-size: 11px; color: #60a5fa; font-weight: 800; }
+      .if-title { font-size: 15px; color: #fff; font-weight: 600; margin-top: 4px; }
+      .if-desc-center {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        border-radius: 50%;
+        width: 200px;
+        height: 200px;
+        margin: auto;
+        padding: 25px;
+        text-align: center;
+        color: #93c5fd;
+        font-size: 13px;
+        line-height: 1.6;
+        z-index: 1;
+        transition: opacity 0.3s;
+      }
+      @media (max-width: 860px) {
+        .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 768px) {
+        .if-grid { display: flex; flex-direction: column; height: auto; gap: 15px; }
+        .if-desc-center { width: auto; height: auto; border-radius: 12px; margin-top: 20px; }
+        .if-node { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>抖音自动化配置管理后台文档</h1>
+        <p>面向运营与技术协作的配置中心文档。以下内容完全基于当前项目实现（FastAPI + React + Docker）。</p>
+        <span class="tag">关键词配置</span>
+        <span class="tag">话术模板</span>
+        <span class="tag">意向评分</span>
+        <span class="tag">风控参数</span>
+        <span class="tag">微信号轮换</span>
+      </div>
+
+      <div class="card" id="toc">
+        <h2>目录</h2>
+        <div class="toc">
+          <a href="#flow">业务流程</a>
+          <a href="#overview">概览</a>
+          <a href="#quickstart">快速开始</a>
+          <a href="#concept">核心概念</a>
+          <a href="#modules">功能详解</a>
+          <a href="#api">接口清单</a>
+          <a href="#ops">部署运维</a>
+          <a href="#faq">常见问题</a>
+        </div>
+      </div>
+
+      <div class="card" id="flow">
+        <h2>1. 业务流程动态演示</h2>
+        <p>鼠标悬停节点查看流程说明，形成“配置 -> 执行 -> 回看优化”的闭环。</p>
+        <div class="interactive-flow">
+          <div class="if-svg-container">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <circle class="if-circle-path" cx="50" cy="50" r="46" />
+            </svg>
+          </div>
+
+          <div class="if-grid">
+            <div class="if-node n-1" onmouseover="updateDesc(1)" data-id="1">
+              <div class="if-step">STEP 01</div><div class="if-title">后台配置</div>
+            </div>
+            <div class="if-node n-2" onmouseover="updateDesc(2)" data-id="2">
+              <div class="if-step">STEP 02</div><div class="if-title">客户端拉取</div>
+            </div>
+            <div class="if-node n-3" onmouseover="updateDesc(3)" data-id="3">
+              <div class="if-step">STEP 03</div><div class="if-title">自动化执行</div>
+            </div>
+            <div class="if-node n-4" onmouseover="updateDesc(4)" data-id="4">
+              <div class="if-step">STEP 04</div><div class="if-title">意向识别</div>
+            </div>
+            <div class="if-node n-5" onmouseover="updateDesc(5)" data-id="5">
+              <div class="if-step">STEP 05</div><div class="if-title">微信承接</div>
+            </div>
+            <div class="if-node n-6" onmouseover="updateDesc(6)" data-id="6">
+              <div class="if-step">STEP 06</div><div class="if-title">策略优化</div>
+            </div>
+            <div id="desc-display" class="if-desc-center">鼠标悬停查看各环节逻辑</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="overview">
+        <h2>2. 概览</h2>
+        <p>本系统的目标是让抖音自动化策略从“写死在客户端”变成“在后台可视化配置”。客户端只负责执行，策略由后台统一维护。</p>
+        <div class="kpi">
+          <div class="item"><div class="label">配置模块</div><div class="val">5 个</div></div>
+          <div class="item"><div class="label">核心接口</div><div class="val">10+ 条</div></div>
+          <div class="item"><div class="label">部署方式</div><div class="val">Docker</div></div>
+          <div class="item"><div class="label">数据库</div><div class="val">SQLite</div></div>
+        </div>
+      </div>
+
+      <div class="card" id="quickstart">
+        <h2>3. 快速开始</h2>
+        <h3>3.1 首次登录后先做什么</h3>
+        <ul>
+          <li>先配置风控：限制每次评论/私信上限与间隔，避免过激动作。</li>
+          <li>再准备关键词池：导入高相关搜索词，并设置优先级。</li>
+          <li>配置四类话术：<code>greeting</code>、<code>introduce</code>、<code>wechat</code>、<code>guide</code>。</li>
+          <li>配置意向关键词打分：划分 <code>high</code> / <code>medium</code> / <code>low</code>。</li>
+          <li>设置主微信和备用微信，决定是否自动轮换。</li>
+        </ul>
+        <h3>3.2 推荐初始参数（项目内可直接配置）</h3>
+        <ul>
+          <li>每次评论上限：20-30</li>
+          <li>每次私信上限：15-20（单次运行最多私信用户数）</li>
+          <li>评论间隔：35-90 秒</li>
+          <li>私信间隔：45-120 秒</li>
+          <li>点击偏移：5-20 像素</li>
+          <li>随机延迟：200-1200 毫秒</li>
+        </ul>
+      </div>
+
+      <div class="card" id="concept">
+        <h2>4. 核心概念</h2>
+        <ul>
+          <li><strong>启用状态（enabled）</strong>：所有模块都支持启用/禁用，客户端只拉取可用配置。</li>
+          <li><strong>优先级（priority）</strong>：关键词按优先级决定先后，推荐 1-10。</li>
+          <li><strong>使用次数（usage_count）</strong>：观察哪些词或话术被高频调用，避免重复。</li>
+          <li><strong>意向分值（score）</strong>：通过命中关键词累积分值，辅助后续引导强度。</li>
+          <li><strong>自动轮换（auto_rotate）</strong>：微信号在主号与备用号间切换，降低风险集中。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="modules">
+        <h2>5. 功能详解（按当前项目实现）</h2>
+        <h3>5.1 搜索关键词（/keywords）</h3>
+        <ul>
+          <li>字段：<code>keyword</code>、<code>priority</code>、<code>enabled</code>、<code>remark</code>。</li>
+          <li>建议：同一业务准备 30-100 条词，分批启用，避免单词过热。</li>
+        </ul>
+
+        <h3>5.2 话术模板（/scripts）</h3>
+        <ul>
+          <li>分类：<code>greeting</code>（打招呼）、<code>introduce</code>（价值介绍）、<code>wechat</code>（微信引导）、<code>guide</code>（通用引导）。</li>
+          <li>变量：<code>{微信号}</code>、<code>{用户名}</code>、<code>{时间}</code>。</li>
+          <li>建议：每类至少 5 条，最好 10-20 条。</li>
+        </ul>
+
+        <h3>5.3 意向关键词（/intent-keywords）</h3>
+        <ul>
+          <li>字段：<code>keyword</code>、<code>score</code>、<code>category</code>、<code>enabled</code>。</li>
+          <li>分类：<code>high</code> 强意向、<code>medium</code> 中意向、<code>low</code> 弱意向。</li>
+          <li>建议：强意向词分值 25-40，中意向 10-24，弱意向 1-9。</li>
+        </ul>
+
+        <h3>5.4 风控配置（/risk-control）</h3>
+        <ul>
+          <li>频率控制：<code>max_comments_per_day</code>、<code>max_dm_per_day</code>。</li>
+          <li>间隔控制：<code>comment_interval_min/max</code>、<code>dm_interval_min/max</code>。</li>
+          <li>随机化：<code>click_offset_range</code>、<code>delay_range_min/max</code>。</li>
+        </ul>
+
+        <h3>5.5 微信配置（/wechat）</h3>
+        <ul>
+          <li>字段：<code>primary_wechat</code>、<code>backup_wechats</code>、<code>auto_rotate</code>。</li>
+          <li>规则：微信号长度 6-50，仅支持字母/数字/下划线/连字符。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="api">
+        <h2>6. 客户端接口清单</h2>
+        <p>客户端基地址示例：<code>http://42.194.205.164:8000</code>，项目内 Android 端由 <code>ConfigApiClient</code> 调用。</p>
+        <ul>
+          <li><code>GET /api/keywords/search?enabled=true</code> 获取搜索关键词</li>
+          <li><code>GET /api/scripts?category=greeting&enabled=true</code> 获取话术模板</li>
+          <li><code>GET /api/keywords/intent?category=high&enabled=true</code> 获取意向词</li>
+          <li><code>GET /api/risk-control</code> 获取风控配置</li>
+          <li><code>GET /api/wechat</code> 获取微信配置</li>
+          <li><code>GET /api/client/config</code> 获取聚合配置</li>
+        </ul>
+      </div>
+
+      <div class="card" id="ops">
+        <h2>7. 部署与运维</h2>
+        <h3>7.1 启动服务</h3>
+        <ul>
+          <li><code>docker compose up -d --build</code></li>
+          <li>前端：<code>http://服务器IP:3000</code>，后端文档：<code>http://服务器IP:8000/docs</code></li>
+        </ul>
+        <h3>7.2 常用命令</h3>
+        <ul>
+          <li><code>docker compose ps</code> 查看状态</li>
+          <li><code>docker compose logs --tail=100 backend</code> 查看后端日志</li>
+          <li><code>docker compose logs --tail=100 frontend</code> 查看前端日志</li>
+          <li><code>docker compose restart</code> 重启服务</li>
+        </ul>
+      </div>
+
+      <div class="card" id="faq">
+        <h2>8. 常见问题</h2>
+        <h3>8.1 页面打开但没数据</h3>
+        <ul>
+          <li>检查后端容器是否正常：<code>docker compose ps</code></li>
+          <li>检查 API：<code>curl -I http://127.0.0.1:8000/docs</code></li>
+          <li>检查前端代理：<code>/api</code> 是否指向后端容器</li>
+        </ul>
+        <h3>8.2 改了配置客户端没变化</h3>
+        <ul>
+          <li>确认客户端基地址是当前服务器 IP 与端口。</li>
+          <li>确认对应配置是启用状态 <code>enabled=true</code>。</li>
+        </ul>
+        <h3>8.3 公网无法访问</h3>
+        <ul>
+          <li>放行云安全组端口：<code>3000</code>、<code>8000</code>。</li>
+          <li>服务器本机先测通，再测公网。</li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      const data = {
+        1: "【配置中心】统一维护关键词、话术模板、意向分值及风控阈值。",
+        2: "【API 对接】Android 客户端通过 RESTful 接口实时拉取最新配置。",
+        3: "【模拟操作】模拟人工执行搜索、评论、私信，严格遵守风控参数。",
+        4: "【精准画像】根据回复命中关键词，自动划分高/中/低意向用户等级。",
+        5: "【分流承接】主/备微信号自动轮换上岗，有效规避单号封禁风险。",
+        6: "【持续迭代】基于转化数据清理低表现词库，实现策略自动进化。"
+      };
+      function updateDesc(id) {
+        const display = document.getElementById('desc-display');
+        display.style.opacity = 0.5;
+        setTimeout(() => {
+          display.innerText = data[id];
+          display.style.opacity = 1;
+        }, 100);
+        document.querySelectorAll('.if-node').forEach(node => {
+          node.classList.toggle('active', node.getAttribute('data-id') == id);
+        });
+      }
+      updateDesc(1);
+    </script>
+  </body>
+</html>

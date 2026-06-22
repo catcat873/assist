@@ -53,7 +53,6 @@ import com.ven.assists.utils.AudioPlayerUtil
 import com.ven.assists.utils.CoroutineWrapper
 import com.ven.assists.utils.FileDownloadUtil
 import kotlinx.coroutines.delay
-import rkr.simplekeyboard.inputmethod.latin.inputlogic.InputLogic
 import java.io.File
 import androidx.core.graphics.createBitmap
 import com.ven.assists.AssistsCore.getMD5

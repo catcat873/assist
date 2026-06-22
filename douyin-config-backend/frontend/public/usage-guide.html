@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>抖音自动化后台使用文档</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2a37;
+        --muted: #52606d;
+        --primary: #1677ff;
+        --border: #e5e7eb;
+        --dark-bg: #0f172a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .wrap { max-width: 1080px; margin: 24px auto; padding: 0 16px 40px; }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+      h1, h2, h3 { margin: 0 0 12px; }
+      h1 { font-size: 30px; }
+      h2 { font-size: 22px; margin-top: 2px; }
+      h3 { font-size: 17px; color: var(--primary); }
+      p { margin: 0 0 10px; color: var(--muted); }
+      ul { margin: 0 0 8px; padding-left: 20px; }
+      li { margin-bottom: 6px; color: var(--muted); }
+      code {
+        background: #eef4ff;
+        color: #1148a8;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 90%;
+      }
+      .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef4ff; color: #1148a8; font-size: 12px; margin-right: 8px; margin-bottom: 6px; }
+      .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toc a {
+        text-decoration: none;
+        color: #1148a8;
+        background: #eef4ff;
+        border: 1px solid #d8e7ff;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 13px;
+      }
+      .muted { color: var(--muted); }
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi .item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        background: #fafcff;
+      }
+      .kpi .label { font-size: 12px; color: #64748b; }
+      .kpi .val { font-size: 18px; color: #0f172a; font-weight: 700; }
+      .flow-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .flow-step {
+        background: #eef4ff;
+        border: 1px solid #d8e7ff;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        color: #1148a8;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .flow-step .num {
+        background: #1677ff;
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .flow-arrow { color: #94a3b8; font-size: 16px; align-self: center; }
+      .tip {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 10px 0;
+        color: #92400e;
+        font-size: 13px;
+      }
+      .tip-blue {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 10px 0;
+        color: #1e40af;
+        font-size: 13px;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+      th { background: #f8fafc; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); color: #374151; }
+      td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; color: var(--muted); }
+      @media (max-width: 860px) { .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- 标题卡片 -->
+      <div class="card">
+        <h1>抖音自动化配置管理后台文档</h1>
+        <p>多账号隔离的抖音自动化配置中心，支持注册登录、独立数据、手机端绑定。</p>
+        <span class="tag">多账号隔离</span>
+        <span class="tag">搜索关键词</span>
+        <span class="tag">私信话术</span>
+        <span class="tag">评论话术</span>
+        <span class="tag">意向评分</span>
+        <span class="tag">风控参数</span>
+        <span class="tag">微信号轮换</span>
+      </div>
+
+      <!-- 目录 -->
+      <div class="card" id="toc">
+        <h2>目录</h2>
+        <div class="toc">
+          <a href="#account">账号与绑定</a>
+          <a href="#quickstart">快速开始</a>
+          <a href="#dm-flow">私信自动化流程</a>
+          <a href="#comment-flow">评论自动化流程</a>
+          <a href="#modules">配置模块详解</a>
+          <a href="#scripts">话术分类说明</a>
+          <a href="#ops">部署运维</a>
+          <a href="#faq">常见问题</a>
+        </div>
+      </div>
+
+      <!-- 账号与绑定 -->
+      <div class="card" id="account">
+        <h2>1. 账号与绑定码</h2>
+        <h3>1.1 注册 / 登录</h3>
+        <ul>
+          <li>访问后台地址（如 <code>http://服务器IP:3000</code>），首次使用点击「注册」创建账号。</li>
+          <li>每个账号的配置数据完全独立，互不干扰。</li>
+        </ul>
+        <h3>1.2 绑定码</h3>
+        <p>登录后台后，点击顶部右侧用户名旁边的复制图标，即可查看并复制你的<strong>绑定码</strong>。</p>
+        <div class="tip-blue">
+          绑定码用于将手机端 APP 与你的后台账号绑定。<br>
+          手机端：打开 APP → 点击「设置绑定码」→ 粘贴绑定码 → 确认。<br>
+          绑定后手机端即可同步该账号下的所有配置（关键词、话术、风控等）。
+        </div>
+        <div class="tip">
+          ⚠️ 绑定码与 APP 首次启动时输入的「激活码」是两个不同的概念：<br>
+          • <strong>激活码</strong>（APP 授权）：用于开启 APP 使用权限，只需输入一次。<br>
+          • <strong>绑定码</strong>（配置绑定）：用于关联后台账号配置，随时可以更换。
+        </div>
+
+        <h3>1.3 数据隔离</h3>
+        <ul>
+          <li>不同账号的搜索关键词、话术、意向词、风控、微信号配置完全隔离。</li>
+          <li>一台手机对应一个绑定码，一个后台账号。</li>
+          <li>多台手机如需不同配置，分别注册不同账号、使用不同绑定码即可。</li>
+        </ul>
+      </div>
+
+      <!-- 快速开始 -->
+      <div class="card" id="quickstart">
+        <h2>2. 快速开始</h2>
+        <h3>首次使用配置顺序</h3>
+        <ol style="color:var(--muted);padding-left:20px;">
+          <li>注册账号并登录后台。</li>
+          <li>复制绑定码并填入手机端 APP。</li>
+          <li>配置<strong>风控参数</strong>：设置每次评论/私信上限、间隔时间。</li>
+          <li>添加<strong>搜索关键词</strong>：至少 5-10 条，设置优先级。</li>
+          <li>添加<strong>话术模板</strong>：私信选择「打招呼话术」分类，评论选择「评论话术」分类。</li>
+          <li>添加<strong>意向关键词</strong>：设置打分规则，用于识别高意向评论用户。</li>
+          <li>配置<strong>微信号</strong>：填写主微信和备用微信（可选）。</li>
+          <li>手机端点击「同步配置」，确认连接成功后启动自动化。</li>
+        </ol>
+
+        <h3>推荐初始风控参数</h3>
+        <table>
+          <thead><tr><th>参数</th><th>建议值</th></tr></thead>
+          <tbody>
+            <tr><td>每次私信上限</td><td>15–20 条</td></tr>
+            <tr><td>每次评论上限</td><td>20–30 条</td></tr>
+            <tr><td>私信间隔</td><td>45–120 秒</td></tr>
+            <tr><td>评论间隔</td><td>35–90 秒</td></tr>
+            <tr><td>点击偏移</td><td>5–20 像素</td></tr>
+            <tr><td>随机延迟</td><td>200–1200 毫秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 私信自动化流程 -->
+      <div class="card" id="dm-flow">
+        <h2>3. 私信自动化流程</h2>
+        <p>启动后按以下步骤自动执行：</p>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="num">1</span>打开抖音首页</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">2</span>点击搜索按钮</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">3</span>输入关键词搜索</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">4</span>进入搜索结果页</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">5</span>点开视频详情</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">6</span>打开评论区</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">7</span>识别高意向用户</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">8</span>进入用户主页</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">9</span>点击私信按钮</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">10</span>发送打招呼话术</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">11</span>返回评论区继续</div>
+        </div>
+        <div class="tip-blue">
+          私信只发送<strong>一条打招呼话术</strong>（来自后台「打招呼话术」分类），发完立即返回评论区找下一个用户。
+        </div>
+        <h3>高意向用户判断规则</h3>
+        <ul>
+          <li>评论内容命中「意向关键词」后累计得分，超过阈值（默认 5 分）视为高意向。</li>
+          <li>视频评论数 &lt; 100：最多私信 3 个用户。</li>
+          <li>视频评论数 ≥ 100：最多私信 10 个用户。</li>
+          <li>高意向用户不足时，按点赞数从高到低补充。</li>
+        </ul>
+      </div>
+
+      <!-- 评论自动化流程 -->
+      <div class="card" id="comment-flow">
+        <h2>4. 评论自动化流程</h2>
+        <p>与私信流程前半段相同（搜索 → 进视频 → 打开评论区），后续步骤不同：</p>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="num">1</span>打开评论区</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">2</span>发顶层评论</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">3</span>识别高意向用户</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">4</span>回复该用户评论</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">5</span>继续找下一个目标</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="num">6</span>滑到下一个视频</div>
+        </div>
+        <div class="tip-blue">
+          顶层评论和回复均使用「评论话术」分类的话术，系统随机选取。
+        </div>
+        <h3>评论数量规则</h3>
+        <ul>
+          <li>视频评论数 &lt; 100：最多回复 3 个用户。</li>
+          <li>视频评论数 ≥ 100：至少回复 3 个、最多 10 个用户。</li>
+          <li>优先回复高意向用户，不足时按点赞数排序补充。</li>
+          <li>自动化自己发的顶层评论不会被回复。</li>
+        </ul>
+      </div>
+
+      <!-- 配置模块详解 -->
+      <div class="card" id="modules">
+        <h2>5. 配置模块详解</h2>
+        <h3>5.1 搜索关键词</h3>
+        <ul>
+          <li>字段：<code>keyword</code>（关键词）、<code>priority</code>（优先级，数字越大越先搜）、<code>enabled</code>（是否启用）、<code>remark</code>（备注）。</li>
+          <li>建议：同一业务准备 30–100 条词，分批启用，避免单词过热。</li>
+        </ul>
+
+        <h3>5.2 话术模板</h3>
+        <p>详见下方「话术分类说明」。支持变量替换：<code>{微信号}</code>（自动替换为微信配置中的微信号）。</p>
+
+        <h3>5.3 意向关键词</h3>
+        <ul>
+          <li>字段：<code>keyword</code>、<code>score</code>（分值）、<code>category</code>（strong/medium/weak）、<code>enabled</code>。</li>
+          <li>建议：强意向词 25–40 分，中意向 10–24 分，弱意向 1–9 分。</li>
+          <li>用户评论中命中多个关键词时分值累加，超过 5 分视为高意向。</li>
+        </ul>
+
+        <h3>5.4 风控配置</h3>
+        <ul>
+          <li>每次评论/私信上限：控制单次运行最多执行多少次。</li>
+          <li>评论/私信间隔：每次操作之间随机等待的秒数范围。</li>
+          <li>点击偏移 & 随机延迟：模拟真实人工操作，降低被检测风险。</li>
+        </ul>
+
+        <h3>5.5 微信配置</h3>
+        <ul>
+          <li>主微信：默认发送的微信号。</li>
+          <li>备用微信：开启自动轮换后，系统从主微信和备用微信中随机选取，降低单号风险。</li>
+        </ul>
+      </div>
+
+      <!-- 话术分类说明 -->
+      <div class="card" id="scripts">
+        <h2>6. 话术分类说明</h2>
+        <table>
+          <thead>
+            <tr><th>分类代码</th><th>分类名称</th><th>用途</th><th>使用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>comment</code></td>
+              <td>评论话术</td>
+              <td>发顶层评论和回复用户评论</td>
+              <td>评论自动化</td>
+            </tr>
+            <tr>
+              <td><code>greeting</code></td>
+              <td>打招呼话术</td>
+              <td>私信时发送的第一条消息</td>
+              <td>私信自动化</td>
+            </tr>
+            <tr>
+              <td><code>introduce</code></td>
+              <td>价值介绍话术</td>
+              <td>备用话术（当前流程未使用）</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>wechat</code></td>
+              <td>微信引导话术</td>
+              <td>备用话术（当前流程未使用）</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>guide</code></td>
+              <td>通用引导话术</td>
+              <td>备用话术（当前流程未使用）</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tip">
+          ⚠️ 当前版本：<strong>私信只发「打招呼话术」</strong>，<strong>评论只用「评论话术」</strong>。<br>
+          每类建议配置 5–20 条，系统每次随机取一条，避免话术单一被检测。
+        </div>
+      </div>
+
+      <!-- 部署运维 -->
+      <div class="card" id="ops">
+        <h2>7. 部署与运维</h2>
+        <h3>7.1 启动服务</h3>
+        <ul>
+          <li><code>docker compose up -d --build</code>（首次或代码更新后）</li>
+          <li>前端：<code>http://服务器IP:3000</code> &nbsp; 后端文档：<code>http://服务器IP:8000/docs</code></li>
+        </ul>
+        <h3>7.2 更新后端代码</h3>
+        <ul>
+          <li>上传新代码到服务器后，必须重新构建镜像才生效：</li>
+          <li><code>docker compose build --no-cache backend &amp;&amp; docker compose up -d backend</code></li>
+        </ul>
+        <h3>7.3 常用命令</h3>
+        <ul>
+          <li><code>docker compose ps</code> — 查看容器状态</li>
+          <li><code>docker compose logs --tail=100 backend</code> — 后端日志</li>
+          <li><code>docker compose logs --tail=100 frontend</code> — 前端日志</li>
+          <li><code>docker compose restart</code> — 重启服务（不重建镜像）</li>
+        </ul>
+      </div>
+
+      <!-- 常见问题 -->
+      <div class="card" id="faq">
+        <h2>8. 常见问题</h2>
+        <h3>Q：手机端同步不到配置？</h3>
+        <ul>
+          <li>检查绑定码是否正确填入（顶部用户名旁复制图标 → 查看绑定码）。</li>
+          <li>检查服务器地址是否填写正确，包含端口号（如 <code>http://42.194.x.x:8000</code>）。</li>
+          <li>检查网络是否可以访问服务器（先在手机浏览器打开 <code>http://服务器IP:8000/docs</code> 确认）。</li>
+        </ul>
+        <h3>Q：话术不生效？</h3>
+        <ul>
+          <li>确认话术已设置为「启用」状态。</li>
+          <li>确认话术分类正确：私信用 <code>greeting</code>，评论用 <code>comment</code>。</li>
+          <li>重新点击手机端「同步配置」再启动。</li>
+        </ul>
+        <h3>Q：注册后无法登录？</h3>
+        <ul>
+          <li>确认后端服务运行正常：<code>docker compose ps</code>。</li>
+          <li>查看后端日志排查错误：<code>docker compose logs --tail=50 backend</code>。</li>
+        </ul>
+        <h3>Q：公网无法访问后台？</h3>
+        <ul>
+          <li>放行云安全组端口：<code>3000</code>（前端）、<code>8000</code>（后端）。</li>
+          <li>先在服务器本机用 <code>curl http://127.0.0.1:8000/docs</code> 确认后端正常，再排查公网访问问题。</li>
+        </ul>
+        <h3>Q：更新了后台配置但手机端没变化？</h3>
+        <ul>
+          <li>手机端每次启动自动化前会同步配置，或手动点击「同步配置」按钮。</li>
+          <li>如果后端代码也有更新，需要用 <code>docker compose build --no-cache backend</code> 重建镜像。</li>
+        </ul>
+      </div>
+
+    </div>
+  </body>
+</html>
